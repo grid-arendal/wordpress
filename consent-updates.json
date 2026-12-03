@@ -1,0 +1,10 @@
+{
+  "name": "GRID Cookie Consent",
+  "slug": "grid-cookie-consent",
+  "version": "1.0.6",
+  "requires": "6.4",
+  "requires_php": "7.4",
+  "sha256": "0ab794ed22a92af6c681019025d8b6c5c7990fc52881f4857fe4bf390e124813",
+  "download_url": "https://github.com/grid-arendal/wordpress/releases/download/consent-v1.0.6/grid-cookie-consent-1.0.6.zip",
+  "notes": "# 1.0.6\n\nWordPress checks for new versions through the GRID-Arendal WordPress repository. Existing plugin settings and the installation directory are preserved.\n\nFix locally hosted GTranslate loaders starting before their consent-held settings. Gate the local loader and settings together so translation initialises after functional consent. Preserve denial, withdrawal, GPC, provider metadata and existing consent records. Adds PHP and browser regression coverage.\n"
+}
