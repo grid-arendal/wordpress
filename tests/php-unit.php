@@ -106,6 +106,10 @@ $clean = GRID_Accessibility_Toolbar::sanitize( array( 'enabled' => 1, 'title' =>
 verify( 'Brand color uses safe fallback', '#823b93' === $clean['color'] );
 verify( 'Title strips HTML', 'Hello' === $clean['title'] );
 verify( 'Executable statement URL rejected', '' === $clean['statement'] );
+$launcher = GRID_Accessibility_Toolbar::sanitize( array( 'size' => '120', 'hint_mode' => 'custom', 'hint_text' => '<b>Help</b>' ) );
+verify( 'Launcher size and custom hint are sanitized', 96 === $launcher['size'] && 'custom' === $launcher['hint_mode'] && 'Help' === $launcher['hint_text'] );
+$launcher = GRID_Accessibility_Toolbar::sanitize( array( 'size' => 1, 'hint_mode' => 'invalid', 'hint_text' => array() ) );
+verify( 'Launcher minimum target and fallback hint', 44 === $launcher['size'] && 'default' === $launcher['hint_mode'] && '' === $launcher['hint_text'] );
 $placement = GRID_Accessibility_Toolbar::sanitize( array( 'side' => 'left', 'edge' => 'top', 'horizontal' => -8, 'bottom' => '125' ) );
 verify( 'Independent corner offsets', 'top' === $placement['edge'] && 'left' === $placement['side'] && 0 === $placement['horizontal'] && 125 === $placement['bottom'] );
 verify( 'Legacy placement defaults', 'bottom' === $clean['edge'] && 18 === $clean['horizontal'] );

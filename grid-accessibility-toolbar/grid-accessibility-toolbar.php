@@ -2,7 +2,7 @@
 /**
  * Plugin Name: GRID Accessibility Widget
  * Description: GRID-Arendal visitor accessibility preferences, profiles and optional GTranslate integration. Independent of GRID Editorial Tools.
- * Version: 3.2.2
+ * Version: 3.2.3
  * Author: GRID-Arendal
  * License: GPL-2.0-or-later
  * Text Domain: grid-accessibility-toolbar
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final class GRID_Accessibility_Toolbar {
-    const VERSION = '3.2.2';
+    const VERSION = '3.2.3';
     const OPTION = 'grid_a11y_settings';
 
     public static function tools() {
@@ -57,7 +57,7 @@ final class GRID_Accessibility_Toolbar {
 
     public static function defaults() {
         return array(
-            'enabled' => 1, 'remember' => 1, 'profiles_enabled' => 1, 'translation_enabled' => 1, 'side' => 'right', 'edge' => 'bottom', 'horizontal' => 18, 'bottom' => 24,
+            'enabled' => 1, 'remember' => 1, 'profiles_enabled' => 1, 'translation_enabled' => 1, 'size' => 58, 'hint_mode' => 'default', 'hint_text' => '', 'side' => 'right', 'edge' => 'bottom', 'horizontal' => 18, 'bottom' => 24,
             'color' => '#823b93', 'title' => __( 'Accessibility Widget', 'grid-accessibility-toolbar' ),
             'label' => __( 'Accessibility', 'grid-accessibility-toolbar' ),
             'brand_name' => 'GRID-Arendal', 'brand_url' => 'https://www.grida.no/', 'brand_logo' => '', 'brand_logo_layout' => 'square', 'brand_logo_background' => 'none', 'brand_credit' => 1, 'surface_color' => '#ffffff', 'panel_font' => 'geologica',
@@ -105,6 +105,9 @@ final class GRID_Accessibility_Toolbar {
         $languages = isset( $input['translation_languages'] ) && is_array( $input['translation_languages'] ) ? array_filter( $input['translation_languages'], 'is_string' ) : array();
         $out['translation_languages'] = array_values( array_intersect( array_keys( self::translation_catalog() ), $languages ) );
         $out['side'] = isset( $input['side'] ) && 'left' === $input['side'] ? 'left' : 'right';
+        $out['size'] = is_numeric( $input['size'] ?? null ) ? max( 44, min( 96, (int) $input['size'] ) ) : 58;
+        $out['hint_mode'] = in_array( $input['hint_mode'] ?? '', array( 'custom', 'off' ), true ) ? $input['hint_mode'] : 'default';
+        $out['hint_text'] = is_string( $input['hint_text'] ?? null ) ? wp_html_excerpt( sanitize_text_field( $input['hint_text'] ), 100, '' ) : '';
         $out['edge'] = ( $input['edge'] ?? '' ) === 'top' ? 'top' : 'bottom';
         foreach ( array( 'horizontal', 'bottom' ) as $key ) {
             $value = $input[ $key ] ?? null;
@@ -455,6 +458,9 @@ final class GRID_Accessibility_Toolbar {
                     <?php foreach ( array( 'title' => __( 'Panel title', 'grid-accessibility-toolbar' ), 'label' => __( 'Launcher label', 'grid-accessibility-toolbar' ) ) as $key => $label ) : ?>
                     <tr><th scope="row"><label for="ga-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $label ); ?></label></th><td><input class="regular-text" id="ga-<?php echo esc_attr( $key ); ?>" name="grid_a11y_settings[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $s[ $key ] ); ?>" maxlength="80"></td></tr>
                     <?php endforeach; ?>
+                    <tr><th scope="row"><label for="ga-size"><?php esc_html_e( 'Button size (pixels)', 'grid-accessibility-toolbar' ); ?></label></th><td><input type="number" id="ga-size" name="grid_a11y_settings[size]" value="<?php echo esc_attr( $s['size'] ); ?>" min="44" max="96" required></td></tr>
+                    <tr><th scope="row"><label for="ga-hint-mode"><?php esc_html_e( 'Hover hint', 'grid-accessibility-toolbar' ); ?></label></th><td><select id="ga-hint-mode" name="grid_a11y_settings[hint_mode]"><?php foreach ( array( 'default' => __( 'Button label', 'grid-accessibility-toolbar' ), 'custom' => __( 'Custom text', 'grid-accessibility-toolbar' ), 'off' => __( 'Hidden', 'grid-accessibility-toolbar' ) ) as $key => $label ) : ?><option value="<?php echo esc_attr( $key ); ?>" <?php selected( $s['hint_mode'], $key ); ?>><?php echo esc_html( $label ); ?></option><?php endforeach; ?></select></td></tr>
+                    <tr><th scope="row"><label for="ga-hint-text"><?php esc_html_e( 'Custom hover text', 'grid-accessibility-toolbar' ); ?></label></th><td><input class="regular-text" id="ga-hint-text" name="grid_a11y_settings[hint_text]" maxlength="100" value="<?php echo esc_attr( $s['hint_text'] ); ?>"></td></tr>
                     <tr><th scope="row"><label for="ga-side"><?php esc_html_e( 'Launcher side', 'grid-accessibility-toolbar' ); ?></label></th><td><select id="ga-side" name="grid_a11y_settings[side]"><option value="right" <?php selected( $s['side'], 'right' ); ?>><?php esc_html_e( 'Right', 'grid-accessibility-toolbar' ); ?></option><option value="left" <?php selected( $s['side'], 'left' ); ?>><?php esc_html_e( 'Left', 'grid-accessibility-toolbar' ); ?></option></select></td></tr>
                     <tr><th scope="row"><label for="ga-edge"><?php esc_html_e( 'Vertical edge', 'grid-accessibility-toolbar' ); ?></label></th><td><select id="ga-edge" name="grid_a11y_settings[edge]"><option value="bottom" <?php selected( $s['edge'], 'bottom' ); ?>><?php esc_html_e( 'Bottom', 'grid-accessibility-toolbar' ); ?></option><option value="top" <?php selected( $s['edge'], 'top' ); ?>><?php esc_html_e( 'Top', 'grid-accessibility-toolbar' ); ?></option></select></td></tr>
                     <tr><th scope="row"><label for="ga-horizontal"><?php esc_html_e( 'Horizontal offset (pixels)', 'grid-accessibility-toolbar' ); ?></label></th><td><input type="number" id="ga-horizontal" name="grid_a11y_settings[horizontal]" min="0" max="300" step="1" required value="<?php echo esc_attr( $s['horizontal'] ); ?>"></td></tr>

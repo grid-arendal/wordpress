@@ -4,11 +4,11 @@
     z-index: 99990;
     --ga-side-safe: env(safe-area-inset-right, 0px);
     --ga-edge-safe: env(safe-area-inset-bottom, 0px);
-    --ga-x: clamp(0px, calc(var(--ga-horizontal, 18px) + var(--ga-side-safe)), calc(100vw - 58px));
-    --ga-y: clamp(0px, calc(var(--ga-bottom, 24px) + var(--ga-edge-safe)), calc(100dvh - 58px));
+    --ga-x: clamp(0px, calc(var(--ga-horizontal, 18px) + var(--ga-side-safe)), calc(100vw - var(--ga-size, 58px)));
+    --ga-y: clamp(0px, calc(var(--ga-bottom, 24px) + var(--ga-edge-safe)), calc(100dvh - var(--ga-size, 58px)));
     --ga-panel-width: min(380px, calc(100vw - 24px));
     --ga-panel-x: clamp(12px, var(--ga-x), calc(100vw - var(--ga-panel-width) - 12px));
-    --ga-panel-y: clamp(12px, calc(var(--ga-y) + 72px), max(12px, calc(100dvh - 360px)));
+    --ga-panel-y: clamp(12px, calc(var(--ga-y) + var(--ga-size, 58px) + 14px), max(12px, calc(100dvh - 360px)));
     right: var(--ga-x);
     bottom: var(--ga-y);
     font: 16px/1.5 var(--ga-panel-font, 'GRID Geologica'), Arial, Helvetica, sans-serif;
@@ -25,11 +25,11 @@ button, select, a { font: inherit; letter-spacing: normal; word-spacing: normal;
 button { cursor: pointer; }
 button, select { color: var(--ga-ink, #470b56); background: var(--ga-surface, #fff); border: 1px solid var(--ga-border, #955ba3); border-radius: 10px; min-height: 44px; }
 button:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--ga-focus, #111); outline-offset: 3px; box-shadow: 0 0 0 6px var(--ga-surface, #fff); }
-#launcher { position: relative; display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; padding: 11px; background: var(--ga-brand, #823b93); color: var(--ga-on-brand, #fff); border: 2px solid currentColor; border-radius: 50%; box-shadow: 0 4px 18px #062f4a38, 0 0 0 3px #ffffffc9; }
-#launcher > svg { width: 32px; height: 32px; }
+#launcher { position: relative; display: flex; align-items: center; justify-content: center; width: var(--ga-size, 58px); height: var(--ga-size, 58px); padding: 0; background: var(--ga-brand, #823b93); color: var(--ga-on-brand, #fff); border: 2px solid currentColor; border-radius: 50%; box-shadow: 0 4px 18px #062f4a38, 0 0 0 3px #ffffffc9; }
+#launcher > svg { width: 55%; height: 55%; }
 #launcher:hover, #launcher[aria-expanded="true"] { box-shadow: 0 5px 20px #062f4a55, 0 0 0 4px #ffffffed; }
 .launcher-label { position: absolute; right: calc(100% + 14px); width: max-content; max-width: min(220px, calc(100vw - 110px)); padding: 7px 12px; border-radius: 8px; background: var(--ga-accent-text, #470b56); color: var(--ga-on-tone, #fff); font-size: 14px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; visibility: hidden; pointer-events: none; box-shadow: 0 3px 12px #0002; }
-#launcher:hover .launcher-label, #launcher:focus-visible .launcher-label { visibility: visible; }
+#launcher:not([data-hint-dismissed]):hover .launcher-label, #launcher:not([data-hint-dismissed]):focus-visible .launcher-label { visibility: visible; }
 :host([data-side="left"]) .launcher-label { left: calc(100% + 14px); right: auto; }
 #panel { position: fixed; display: flex; flex-direction: column; bottom: var(--ga-panel-y); right: var(--ga-panel-x); width: var(--ga-panel-width); max-height: calc(100dvh - var(--ga-panel-y) - 12px); overflow: hidden; border: 1px solid var(--ga-border, #955ba3); border-radius: 20px; background: var(--ga-surface, #fff); color: var(--ga-ink, #470b56); box-shadow: 0 12px 44px #092b3d38, 0 2px 8px #092b3d1a; }
 :host([data-side="left"]) #panel { left: var(--ga-panel-x); right: auto; }

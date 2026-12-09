@@ -13,7 +13,7 @@
 @media(max-width:600px){#grid-cookie-consent:not([data-preview])[data-position="bottom-bar"] .gcc-banner{padding:18px}}
 
 #grid-cookie-consent .gcc-reopen:where([data-corner]){inset:auto;z-index:1;margin:0;max-width:min(100%,100vw);overflow-wrap:anywhere}
-#grid-cookie-consent .gcc-reopen.gcc-icon{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%}
+#grid-cookie-consent .gcc-reopen.gcc-icon{width:var(--gcc-size,44px);height:var(--gcc-size,44px);padding:0;display:grid;place-items:center;border-radius:50%}
 #grid-cookie-consent .gcc-button-preview{height:180px;position:relative;border:1px dashed #888;container-type:size}
 #grid-cookie-consent[data-preview] .gcc-button-preview .gcc-reopen{position:absolute;margin:0;visibility:visible}
 #grid-cookie-consent .gcc-reopen[data-corner$="left"]{left:min(50vw,calc(var(--gcc-x) + env(safe-area-inset-left,0px)));max-width:calc(100vw - min(50vw,var(--gcc-x)) - env(safe-area-inset-left,0px));}
@@ -24,3 +24,10 @@
 #grid-cookie-consent[data-preview] .gcc-button-preview .gcc-reopen[data-corner^="top"]{top:min(var(--gcc-y),50cqh)}
 #grid-cookie-consent .gcc-reopen[data-corner^="bottom"]{bottom:min(50vh,calc(var(--gcc-y) + env(safe-area-inset-bottom,0px)));}
 #grid-cookie-consent[data-preview] .gcc-button-preview .gcc-reopen[data-corner^="bottom"]{bottom:min(var(--gcc-y),50cqh)}
+
+#grid-cookie-consent .gcc-reopen {min-height:var(--gcc-size,44px)}
+#grid-cookie-consent .gcc-reopen.gcc-icon svg {width:55%;height:55%;grid-area:1/1}
+#grid-cookie-consent .gcc-reopen .gcc-hint {position:absolute;visibility:hidden;pointer-events:none;bottom:calc(100% + 5px);left:0;width:max-content;max-width:min(220px,48vw);padding:6px 10px;color:var(--gcc-text);background:var(--gcc-bg);border:1px solid currentColor;border-radius:8px;font:14px/1.4 system-ui;text-align:start;overflow-wrap:anywhere}
+#grid-cookie-consent .gcc-reopen[data-corner^="top"] .gcc-hint {top:calc(100% + 5px);bottom:auto}
+#grid-cookie-consent .gcc-reopen[data-corner$="right"] .gcc-hint {right:0;left:auto}
+#grid-cookie-consent .gcc-reopen:not([data-hint-dismissed]):is(:hover,:focus-visible) .gcc-hint {visibility:visible}

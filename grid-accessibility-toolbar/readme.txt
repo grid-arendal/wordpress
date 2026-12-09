@@ -2,7 +2,7 @@
 Contributors: grid-arendal
 Requires at least: 6.4
 Requires PHP: 7.4
-Stable tag: 3.2.2
+Stable tag: 3.2.3
 License: GPLv2 or later
 
 GRID-Arendal visitor reading preferences and optional GTranslate integration.
@@ -26,6 +26,9 @@ Standalone releases use widget-updates.json and v3.x.x release assets. The legac
 Open GRID Accessibility → Accessibility Widget → Accessibility translation languages. Choose Follow GTranslate main settings (default for existing installations), All supported languages, or Choose languages for this panel only. The custom list is searchable. The original language is always included for reset. These settings do not change the main GTranslate menu or its stored options. The installed official GTranslate catalog determines available languages and its translation/account capabilities still apply. Optional-service consent remains required where configured.
 
 == Changelog ==
+= 3.2.3 =
+* Choose the launcher size and show a standard, custom or hidden hover hint.
+
 = 3.2.2 =
 * Position the launcher in any corner with independent horizontal and vertical offsets from 0 to 300 pixels.
 = 3.2.0 =

@@ -52,6 +52,7 @@
         var shadow = host.attachShadow({ mode: 'open' });
         host.hidden = true;
         host.dataset.side = settings.side;
+        host.style.setProperty('--ga-size', (settings.size || 58) + 'px');
         host.dataset.edge = settings.edge || 'bottom';
         host.style.setProperty('--ga-horizontal', (settings.horizontal == null ? 18 : settings.horizontal) + 'px');
         host.dataset.logoBackground = settings.brand_logo_background || 'none';
@@ -127,7 +128,13 @@
         }
         var launcher = node('button', '', { type: 'button', id: 'launcher', 'aria-label': settings.label, 'aria-expanded': 'false', 'aria-controls': 'panel', 'aria-haspopup': 'dialog' });
         launcher.appendChild(icon('accessibility'));
-        launcher.appendChild(node('span', settings.label, { class: 'launcher-label', 'aria-hidden': 'true' }));
+        if (settings.hint_mode !== 'off') {
+            var hint = settings.hint_mode === 'custom' && settings.hint_text ? settings.hint_text : settings.label;
+            launcher.appendChild(node('span', hint, { class: 'launcher-label', 'aria-hidden': 'true' }));
+            ['pointerenter', 'focus'].forEach(function (event) {
+                launcher.addEventListener(event, function () { delete launcher.dataset.hintDismissed; });
+            });
+        }
         var panel = node('section', '', { id: 'panel', role: 'dialog', 'aria-labelledby': 'ga-title', hidden: '' });
         var header = node('header');
         var identity = node('div', '', { class: 'identity' + (config.brand && config.brand.layout === 'wide' ? ' has-wide-logo' : '') });
@@ -325,6 +332,7 @@
         launcher.addEventListener('click', function () { if (panel.hidden) openPanel(); else closePanel(true); });
         close.addEventListener('click', function () { closePanel(true); });
         function onKey(event) {
+            if (event.key === 'Escape') launcher.dataset.hintDismissed = '';
             if (event.key === 'Escape' && tooltipRecord) { dismissedTooltip = tooltipRecord.el; hideTooltip(); event.preventDefault(); return; }
             if (event.key === 'Escape' && !panel.hidden) { event.preventDefault(); closePanel(true); }
         }
