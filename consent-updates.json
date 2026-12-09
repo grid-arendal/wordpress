@@ -1,10 +1,10 @@
 {
   "name": "GRID Cookie Consent",
   "slug": "grid-cookie-consent",
-  "version": "1.0.6",
+  "version": "1.0.8",
   "requires": "6.4",
   "requires_php": "7.4",
-  "sha256": "0ab794ed22a92af6c681019025d8b6c5c7990fc52881f4857fe4bf390e124813",
-  "download_url": "https://github.com/grid-arendal/wordpress/releases/download/consent-v1.0.6/grid-cookie-consent-1.0.6.zip",
-  "notes": "# 1.0.6\n\nWordPress checks for new versions through the GRID-Arendal WordPress repository. Existing plugin settings and the installation directory are preserved.\n\nFix locally hosted GTranslate loaders starting before their consent-held settings. Gate the local loader and settings together so translation initialises after functional consent. Preserve denial, withdrawal, GPC, provider metadata and existing consent records. Adds PHP and browser regression coverage.\n"
+  "sha256": "59f2b5c574080db20030f2865051297ad92a77d4847073982dc62d38236ef4ef",
+  "download_url": "https://github.com/grid-arendal/wordpress/releases/download/consent-v1.0.8/grid-cookie-consent-1.0.8.zip",
+  "notes": "# 1.0.8\n\nSet the launcher size from 44 to 96 pixels. Show the button label or custom text on hover and keyboard focus, or hide the hint.\n\nChoose a cookie icon or text label for the cookie settings button. Position it independently in any corner with horizontal and vertical pixel offsets and a live preview.\n"
 }
