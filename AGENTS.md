@@ -1,0 +1,1 @@
+Use grid-arendal/wordpress as the canonical source for all GRID WordPress plugins. Publish releases and update feeds from this repository using docs/UPDATES.md. The original grid-accessibility-toolbar repository only serves migration packages for older installations.
