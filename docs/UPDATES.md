@@ -11,8 +11,8 @@ Each plugin checks its own public JSON feed and downloads its own release ZIP. W
 ## Publish a new version
 
 1. Update the plugin header, version constant, readme stable tag, and release notes in that project.
-2. On GitHub, open **Actions → Validate WordPress plugins → Run workflow**. Choose `main` and the plugin to release.
-3. The workflow runs the checks, builds the packages, and verifies the selected release ZIP against its SHA-256 digest before publishing the feed for that plugin.
+2. Merge the new stable version into `main`. For Accessibility Widget and Cookie Consent, GitHub selects versions newer than their published feeds after tests and packaging pass. The release job verifies the ZIP and updates the matching feed. WordPress then discovers the release through its scheduled plugin update check.
+3. Editorial Tools can be published through **Actions → Validate WordPress plugins → Run workflow**. A manual release also remains available for the other two plugins.
 
 ## Move existing installations to this repository
 

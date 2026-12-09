@@ -22,6 +22,8 @@ concurrency:
 jobs:
   packages:
     runs-on: ubuntu-latest
+    outputs:
+      pending: ${{ steps.versions.outputs.pending }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -64,6 +66,23 @@ jobs:
                 ;;
             esac
           done
+      - name: Select newer stable versions for WordPress updates
+        id: versions
+        if: github.event_name == 'push'
+        run: |
+          python3 - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          products = {
+              'widget': ('dist/grid-accessibility-toolbar/updates.json', 'widget-updates.json'),
+              'consent': ('dist/grid-cookie-consent/consent-updates.json', 'consent-updates.json'),
+          }
+          def version(path):
+              return tuple(map(int, json.loads(Path(path).read_text())['version'].split('.')))
+          pending = [key for key, (built, published) in products.items() if version(built) > version(published)]
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print('pending=' + ' '.join(pending), file=output)
+          PYTHON
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: wordpress-plugin-builds
@@ -74,7 +93,10 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: github.repository == 'grid-arendal/wordpress' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.release_product != 'none'
+    if: github.repository == 'grid-arendal/wordpress' && github.ref == 'refs/heads/main' && ((github.event_name == 'push' && needs.packages.outputs.pending != '') || (github.event_name == 'workflow_dispatch' && inputs.release_product != 'none'))
+    concurrency:
+      group: canonical-wordpress-release
+      cancel-in-progress: false
     needs: packages
     runs-on: ubuntu-latest
     permissions:
@@ -90,9 +112,9 @@ jobs:
       - name: Publish verified release
         env:
           GH_TOKEN: ${{ github.token }}
-          PRODUCT: ${{ inputs.release_product }}
+          PRODUCT: ${{ inputs.release_product || needs.packages.outputs.pending }}
         run: |
-          products=("$PRODUCT")
+          read -r -a products <<< "$PRODUCT"
           if [ "$PRODUCT" = all ]; then products=(widget editorial consent); fi
           for product in "${products[@]}"; do
             case "$product" in
@@ -100,5 +122,5 @@ jobs:
               editorial) project=grid-editorial-tools ;;
               consent) project=grid-cookie-consent ;;
             esac
-            python3 tools/publish-release.py --product "$product" --dist "dist/$project" --commit "$GITHUB_SHA"
+            python3 tools/publish-release.py --product "$product" --dist "dist/$project" --commit "$GITHUB_SHA" --if-newer
           done

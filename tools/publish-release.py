@@ -88,6 +88,7 @@ def main():
     parser.add_argument('--commit', required=True)
     parser.add_argument('--bridge', action='store_true',
                         help='Publish the same migration package through the original repository.')
+    parser.add_argument('--if-newer', action='store_true', help='Skip versions already served by the live feed.')
     args = parser.parse_args()
     slug, tag_prefix, feed, metadata_file = PRODUCTS[args.product]
     metadata = json.loads((args.dist / metadata_file).read_text())
@@ -122,6 +123,9 @@ def main():
         previous = json.loads(base64.b64decode(current['content']))
         previous_version = tuple(map(int, previous['version'].split('.')))
         next_version = tuple(map(int, version.split('.')))
+        if args.if_newer and previous_version >= next_version:
+            print(f'{feed} already serves version {previous["version"]}.')
+            return
         if previous_version > next_version or (previous_version == next_version and previous != metadata):
             raise SystemExit(f'Refusing to replace the existing {feed} at {previous["version"]}.')
 
