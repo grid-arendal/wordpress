@@ -52,6 +52,8 @@
         var shadow = host.attachShadow({ mode: 'open' });
         host.hidden = true;
         host.dataset.side = settings.side;
+        host.dataset.edge = settings.edge || 'bottom';
+        host.style.setProperty('--ga-horizontal', (settings.horizontal == null ? 18 : settings.horizontal) + 'px');
         host.dataset.logoBackground = settings.brand_logo_background || 'none';
         host.style.setProperty('--ga-bottom', settings.bottom + 'px');
         host.style.setProperty('--ga-brand', settings.color);

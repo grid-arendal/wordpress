@@ -106,7 +106,10 @@ $clean = GRID_Accessibility_Toolbar::sanitize( array( 'enabled' => 1, 'title' =>
 verify( 'Brand color uses safe fallback', '#823b93' === $clean['color'] );
 verify( 'Title strips HTML', 'Hello' === $clean['title'] );
 verify( 'Executable statement URL rejected', '' === $clean['statement'] );
-verify( 'Offset clamped', 200 === $clean['bottom'] );
+$placement = GRID_Accessibility_Toolbar::sanitize( array( 'side' => 'left', 'edge' => 'top', 'horizontal' => -8, 'bottom' => '125' ) );
+verify( 'Independent corner offsets', 'top' === $placement['edge'] && 'left' === $placement['side'] && 0 === $placement['horizontal'] && 125 === $placement['bottom'] );
+verify( 'Legacy placement defaults', 'bottom' === $clean['edge'] && 18 === $clean['horizontal'] );
+verify( 'Offset clamped', 300 === $clean['bottom'] );
 verify( 'Control whitelist rejects malformed entries', array( 'text' ) === $clean['tools'] );
 verify( 'Exclusions normalized and deduplicated', "/checkout\n/space" === $clean['exclude'] );
 verify( 'No controls selected stays empty', array() === GRID_Accessibility_Toolbar::sanitize( array() )['tools'] );

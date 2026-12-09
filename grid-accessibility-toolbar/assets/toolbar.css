@@ -2,8 +2,15 @@
     all: initial;
     position: fixed;
     z-index: 99990;
-    right: max(18px, env(safe-area-inset-right));
-    bottom: calc(min(var(--ga-bottom, 24px), 25vh) + env(safe-area-inset-bottom));
+    --ga-side-safe: env(safe-area-inset-right, 0px);
+    --ga-edge-safe: env(safe-area-inset-bottom, 0px);
+    --ga-x: clamp(0px, calc(var(--ga-horizontal, 18px) + var(--ga-side-safe)), calc(100vw - 58px));
+    --ga-y: clamp(0px, calc(var(--ga-bottom, 24px) + var(--ga-edge-safe)), calc(100dvh - 58px));
+    --ga-panel-width: min(380px, calc(100vw - 24px));
+    --ga-panel-x: clamp(12px, var(--ga-x), calc(100vw - var(--ga-panel-width) - 12px));
+    --ga-panel-y: clamp(12px, calc(var(--ga-y) + 72px), max(12px, calc(100dvh - 360px)));
+    right: var(--ga-x);
+    bottom: var(--ga-y);
     font: 16px/1.5 var(--ga-panel-font, 'GRID Geologica'), Arial, Helvetica, sans-serif;
     color: var(--ga-ink, #470b56);
     direction: ltr;
@@ -11,7 +18,7 @@
     color-scheme: light;
 }
 :host([hidden]) { display: none !important; }
-:host([data-side="left"]) { left: max(18px, env(safe-area-inset-left)); right: auto; }
+:host([data-side="left"]) { --ga-side-safe: env(safe-area-inset-left, 0px); left: var(--ga-x); right: auto; }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 button, select, a { font: inherit; letter-spacing: normal; word-spacing: normal; }
@@ -24,8 +31,10 @@ button:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visib
 .launcher-label { position: absolute; right: calc(100% + 14px); width: max-content; max-width: min(220px, calc(100vw - 110px)); padding: 7px 12px; border-radius: 8px; background: var(--ga-accent-text, #470b56); color: var(--ga-on-tone, #fff); font-size: 14px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; visibility: hidden; pointer-events: none; box-shadow: 0 3px 12px #0002; }
 #launcher:hover .launcher-label, #launcher:focus-visible .launcher-label { visibility: visible; }
 :host([data-side="left"]) .launcher-label { left: calc(100% + 14px); right: auto; }
-#panel { position: absolute; display: flex; flex-direction: column; bottom: calc(100% + 14px); right: 0; width: min(380px, calc(100vw - 36px)); max-height: calc(100vh - min(var(--ga-bottom, 24px), 25vh) - 108px); max-height: calc(100dvh - min(var(--ga-bottom, 24px), 25vh) - 108px - env(safe-area-inset-bottom)); overflow: hidden; border: 1px solid var(--ga-border, #955ba3); border-radius: 20px; background: var(--ga-surface, #fff); color: var(--ga-ink, #470b56); box-shadow: 0 12px 44px #092b3d38, 0 2px 8px #092b3d1a; }
-:host([data-side="left"]) #panel { left: 0; right: auto; }
+#panel { position: fixed; display: flex; flex-direction: column; bottom: var(--ga-panel-y); right: var(--ga-panel-x); width: var(--ga-panel-width); max-height: calc(100dvh - var(--ga-panel-y) - 12px); overflow: hidden; border: 1px solid var(--ga-border, #955ba3); border-radius: 20px; background: var(--ga-surface, #fff); color: var(--ga-ink, #470b56); box-shadow: 0 12px 44px #092b3d38, 0 2px 8px #092b3d1a; }
+:host([data-side="left"]) #panel { left: var(--ga-panel-x); right: auto; }
+:host([data-edge="top"]) { --ga-edge-safe: env(safe-area-inset-top, 0px); top: var(--ga-y); bottom: auto; }
+:host([data-edge="top"]) #panel { top: var(--ga-panel-y); bottom: auto; }
 header { flex-shrink: 0; display: flex; align-items: start; justify-content: space-between; gap: 10px; padding: 22px 18px; background: var(--ga-brand, #823b93); color: var(--ga-on-brand, #fff); }
 .identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .brand-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 42px; height: 42px; border: 1px solid currentColor; border-radius: 13px; }
